@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQQvWVkt8VYyS-SL4Gv6XHFg_87RzAgtkFWA-k_SaY2ggWCXaAv">
+    <title>Pirulito Baby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #FF5733; /* Laranja Vibrante */
+            --color-secondary: #C70039; /* Magenta Forte */
+            --color-accent: #900C3F; /* Roxo Escuro */
+            --color-background: #FFC300; /* Amarelo Brilhante */
+            --color-text-dark: #333333;
+            --color-text-light: #555555;
+            --color-card-background: #FFFFFF;
+            --font-main: 'Fredoka', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-dark);
+            background: radial-gradient(circle, #f9a8d4, #f8bbd0, #b2ebf2, #80deea); /* Gradiente de arco-íris suave */
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #FF6F61, #FFD166, #A6E6A6, #A6C2E6); /* Gradiente de arco-íris */
+            color: var(--color-card-background);
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before,
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4), transparent);
+            border-radius: 50%;
+            animation: bubble 10s infinite;
+            z-index: 0;
+        }
+
+        header::before {
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        header::after {
+            right: 15%;
+            animation-delay: 4s;
+        }
+
+        @keyframes bubble {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            50% { transform: translateY(-50px) scale(1.1); opacity: 0.6; }
+            100% { transform: translateY(0) scale(1); opacity: 0.8; }
+        }
+
+        header h1 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 3.5em;
+            margin: 0;
+            text-shadow: 3px 3px 0 #fff;
+            color: #C70039;
+            -webkit-text-stroke: 1px #fff;
+            position: relative;
+        }
+
+        header p {
+            font-family: var(--font-body);
+            font-size: 1.4em;
+            margin: 10px 0 0;
+            color: #333;
+            font-weight: bold;
+            position: relative;
+        }
+
+        main {
+            padding: 20px 0;
+        }
+
+        .post-list {
+            display: grid;
+            gap: 30px;
+        }
+
+        .post-card {
+            background-color: var(--color-card-background);
+            border-radius: 30px 30px 10px 10px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 5px solid var(--color-background);
+        }
+
+        .post-card::before {
+            content: '🎈';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-20deg);
+            font-size: 3em;
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        .post-card:nth-child(2)::before {
+            content: '🌈';
+            animation: none;
+            top: -15px;
+            font-size: 2em;
+        }
+        
+        .post-card:nth-child(3)::before {
+            content: '🎈';
+            color: var(--color-secondary);
+            animation: float 6s infinite ease-in-out;
+            transform: translateX(-50%) rotate(10deg);
+            animation-delay: 1s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-10px) rotate(-1deg);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-20deg); }
+            50% { transform: translateY(-15px) rotate(20deg); }
+            100% { transform: translateY(0) rotate(-20deg); }
+        }
+
+        .post-header {
+            border-bottom: 3px dashed var(--color-primary);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .post-header h2 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 2.2em;
+            color: var(--color-accent);
+            margin: 0;
+            text-shadow: 2px 2px 0 #f9a8d4;
+        }
+
+        .post-meta {
+            font-size: 1em;
+            color: var(--color-text-light);
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .post-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 5px solid var(--color-primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .post-content p, .post-content ul {
+            margin: 0 0 1em;
+            font-size: 1.1em;
+        }
+
+        .post-content blockquote {
+            border-left: 6px solid var(--color-accent);
+            padding-left: 20px;
+            margin: 1em 0;
+            font-style: italic;
+            color: var(--color-text-light);
+            background-color: #f0f8ff;
+            border-radius: 5px;
+        }
+
+        .post-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .post-content ul li::before {
+            content: '✨';
+            margin-right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 1em;
+            color: var(--color-text-dark);
+            font-weight: bold;
+        }
+        
+        .social-link img {
+            filter: brightness(1.2);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 30px 15px;
+            }
+            header h1 {
+                font-size: 2.8em;
+            }
+            header p {
+                font-size: 1.2em;
+            }
+            .post-card {
+                padding: 20px;
+            }
+            .container {
+                padding: 10px;
+            }
+            .post-card::before {
+                font-size: 2em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+            header p {
+                font-size: 1em;
+            }
+            .post-card {
+                padding: 15px;
+            }
+            .post-header h2 {
+                font-size: 1.8em;
+            }
+            .post-meta,
+            .post-content p {
+                font-size: 1em;
+            }
+            
+            .post-content ul li::before {
+                margin-right: 5px;
+            }
+            
+            .post-list {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio src="audio.mp3" loop></audio>
+
+    <div class="container">
+        <header>
+            <h1>Pirulito Baby</h1>
+            <p>Esse site é dedicado a todos que são apaixonados pela educação infantil, principalmente para os pais dos nossos alunos lindos.</p>
+        </header>
+
+        <main>
+            <div class="post-list">
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <h2>Alfabetização</h2>
+                        <div class="post-meta">Postado por Prof. Uilma em 14 de novembro de 2009</div>
+                    </div>
+                    <div class="post-content">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4Zh8BnC7UMDSGk_olPxaKyAIhNHecFEPxZyTQHeuIIOFPVEFMNgcHfwwh50E9UL01W-rXU9OZYlgJjSIZvqvnuV2Ha8oGJpe64sqc1PeetmHmrx6YhbD4ag5xOjZSTzwCXP2PdHUi/s320/30.jpg" alt="Crianças em atividade">
+                        <p>"Alfabetização a princípio significa o domínio da leitura e da escrita, mas esse domínio é na verdade a conclusão de um longo processo. Para que uma criança seja alfabetizada, é preciso que ela passe antes por uma série de etapas em seu desenvolvimento, tornando-se então preparada para a aquisição da leitura e da escrita. Essas etapas compõem a chamada "fase pré-escolar" ou "período preparatório". O processo de alfabetização, é bastante complexo para a criança, por isso a importância de se respeitar o período preparatório, que dará a criança o suporte necessário para que ela prossiga sem apresentar grandes problemas."</p>
+                        <p>Katia Ferreira Lima<br>Pedagoga, Pós-graduanda em Psicopedagogia</p>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <h2>Atividades da semana.</h2>
+                        <div class="post-meta">Postado por Prof. Uilma em 14 de novembro de 2009</div>
+                    </div>
+                    <div class="post-content">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgNyvODHu4ASP68NnNcntQXOSKS3PbckFgCd2QKDdcoHygwYUpdr8duEW2PYIcLggqixVy-4AX-PxvCi7yRE-R7sEKGetmT46ZZZhdQOpDEfDDfM0OGIjS2hQlAnYUR00ghAgvJmkEx/s320/PICT0018.JPG" alt="Crianças pintando">
+                        <ul>
+                            <li>dia 11.11.09 - Coordenação motora: cobrir a maçã e enfeitar o porquinho;</li>
+                            <li>12.11.09 - Orientação temporal: marcar com um "x" os desenhos do dia e da noite;</li>
+                            <li>13.11.09 - Vogal i;</li>
+                            <li>16.11.09 - Espessura: corda grossa, corda fina;</li>
+                            <li>17.11.09 - Numeral "3": colar pedaços de revista no elefantinho;</li>
+                            <li>18.11.09 - Quantidade: Muitas bananas, poucas maçãs, aquário cheio, copo vazio;</li>
+                            <li>19.11.09 - Leitura Infantil: pintar o lobo mau e coordenação motora - caminho para o jabuti;</li>
+                            <li>20.11.09 - patinhos dentro e fora do lago, papel verde no jacaré e pintar a Branca de Neve.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <h2>A gaiola.</h2>
+                        <div class="post-meta">Postado por Prof. Uilma em 14 de novembro de 2009</div>
+                    </div>
+                    <div class="post-content">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4ZXk45MNjWCxoHFWr6rKUsePtAc22kJhFOY3zYVG9urCPM7hpG-olM2-08tpMQ84tUnYd4L_AgQlVskRNXREAdx-JniRLjdQFH85e_x84maT4A4arzxcoPtwDCIGmis7Y2yhwNZjh/s320/PICT0014.JPG" alt="Desenho de uma gaiola">
+                        <p>"Há escolas que são gaiolas e há escolas que são asas.</p>
+                        <p>Escolas que são gaiolas existem para que os pássaros desaprendam a arte do vôo. Pássaros engaiolados são pássaros sob controle. Engaiolados, o seu dono pode levá-los para onde quiser. Pássaros engaiolados sempre têm um dono. Deixaram de ser pássaros. Porque a essência dos pássaros é o vôo.</p>
+                        <p>Escolas que são asas não amam pássaros engaiolados. O que elas amam são pássaros em vôo. Existem para dar aos pássaros coragem para voar. Ensinar o vôo, isso elas não podem fazer, porque o vôo já nasce dentro dos pássaros. O vôo não pode ser ensinado. Só pode ser encorajado."</p>
+                        <p>Rubem Alves<br>Por isso, na Escola Pirulito, nós preservamos a liberdade dos nossos alunos.</p>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <h2>Os três primeiros alunos</h2>
+                        <div class="post-meta">Postado por Prof. Uilma em 6 de novembro de 2009</div>
+                    </div>
+                    <div class="post-content">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglhD8TnYPj-RKi_5LQT7uP_qrW72yMFvEG6J75rIj2-VlXftOeaByqIzvbC7WtuDPKV4MWuTbzTDvFhXmW1Q6aBEeL7_sD04wf9vfDUobV_CL8QaRrbJHbBIR9Mspydye2ytX3QAzT/s320/imagem+1.jpg" alt="Os três primeiros alunos">
+                        <p>Esses são os três primeiros alunos da Escolinha Pirulito, ou "Piulito" como eles dizem.</p>
+                        <p>Da esquerda para a direita: Gabi, Lulu e Lucas.</p>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <h2>Uma Família de Tartaruga</h2>
+                        <div class="post-meta">Postado por Prof. Uilma em 8 de novembro de 2009</div>
+                    </div>
+                    <div class="post-content">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_Ud-DmDB6jVJ5Pbkvr2mLF91vfw_A_Cy8nhAoD3aJcG7XXPLKY4iVQ5qmbRkH31EX7v8pvIAdjlUY5uAznkpC6bYmI11fsDvsukWEPiNaJU4g4QpUUK4ERbx4cwiGBi_RtEJKjZnw/s320/blog_tartaruga.jpg" alt="Desenho de tartaruga">
+                        <p>Atendendo a pedidos de uma eterna aluna...</p>
+                        <p>Uma Família de Tartaruga.</p>
+                        <p>Era uma família de tartarugas, que vivia perto do rio azul.<br>Dona tartaruga botou três ovos, tratou carinhosa de cada um.</p>
+                        <p>Quem será?cloc... Quem será?cloc...que virá quando a casca rachar.<br>Vão se amar? cloc...Vão se amar? cloc...Mesmo antes de se encontrar.</p>
+                        <p>Eram três ovinhos de tartaruga, com tartaruguinhas em cada um.<br>Lá de dentro elas só esperavam, correr pela areia do rio azul.</p>
+                        <p>Quem será?cloc... Quem será?cloc...que virá quando a casca rachar.<br>Vão se amar? cloc...Vão se amar? cloc...Mesmo antes de se encontrar.</p>
+                        <p>Uma família é assim, cada um gosta do outro e não tem mais fim. (bis)</p>
+                    </div>
+                </article>
+                
+                <article class="post-card">
+                    <div class="post-header">
+                        <h2>A participação dos pais.</h2>
+                        <div class="post-meta">Postado por Prof. Uilma em 7 de novembro de 2009</div>
+                    </div>
+                    <div class="post-content">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCJde5sRa6gLGF27IrMJvtm7SSaIxxZ1ZmkENdoxgZrD9BIIEEssURsJJyoXb_Z2DUHYs5xU79ZBzSW1Z8ZPwammDEB_xFj1K2VUEHVK_d3f0_O-Qmcrq8CLPuyXrpy6tfXTgqo-1j/s320/PICT0039.jpg" alt="Pais e filhos na escola">
+                        <p>No primeiro momento, é importante que os pais estejam presentes durante as atividades da criança, pois isso faz com elas se sintam mais seguras enquanto se socializam. Então nós sempre pedimos para que os pais ou um outro responsável, de confiança da criança, permaneça na escola durante alguns dias.</p>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <h2>Os alunos são livres</h2>
+                        <div class="post-meta">Postado por Prof. Uilma em 6 de novembro de 2009</div>
+                    </div>
+                    <div class="post-content">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyqyQ1Q8LF_Uu6VnrAi3QS_-HtXLpxHXo5pIYAq1alH96R4fTcBTAsvftBW0e-tAlj6-Ec14K2yLdN8tbc54vzCgdttebrsAc5lHSXQ5f8d0f-S0rFPBmMLqU9m2upV3ujVoc5R8fl/s320/uniqua.jpg" alt="Desenho de um monstro rosa">
+                        <p>Na Escolinha Pirulito, os alunos são livres para desenvolver suas tarefas.</p>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <h2>Sobre mim</h2>
+                        <h2>
+                            <a href="https://www.youtube.com/results?search_query=professora+uilma" target="_blank" style="text-decoration: none; color: inherit;">
+                                <img src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSH6hyI9TsynlScGYGwjwjL3ViQfgM7ko52uR3eYs6ynq2f5wYI" alt="WhatsApp logo in green speech bubble with white phone icon, symbolizing messaging and communication, neutral tone" style="width: 20px; vertical-align: middle;">
+                                YouTube Prof: Uilma Santos
+                            </a>
+                        </h2>
+                        <div class="post-meta">Desde: novembro de 2009</div>
+                    </div>
+                    <div class="post-content">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjfD0NfK53LFtLaLPomi2tc_lDM8IA9EZcU3fH1j7Dx564Y41A1M1pyzY3Fbyk1bBmyxC7dj9rF-Z43iw_xVtfdudpLNsPLTsSEuTP_dlfmPG7IsW7z1Iz5kBP2RWyWJQ/s220/IMGP0074.JPG" alt="Prof. Uilma">
+                        <p><strong>Nome:</strong> Uilma Santos</p>
+                        <p><strong>Gênero:</strong> Feminino</p>
+                        <p><strong>Setor:</strong> Educação</p>
+                        <p><strong>Profissão:</strong> Professora</p>
+                        <p><strong>Local:</strong> Ananindeua, Pará, Brasil</p>
+                        <p><a href="https://wa.link/swcamu"
+                            target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width: 20px; vertical-align: middle;"> <strong>Fone:</strong> (91) não informado</a></p>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <p style="font-family: var(--font-body); color: var(--color-text-dark); margin-bottom: 10px;">Este site foi criado por Indio Informatica Brasil</p>
+            <a href="https://indioinformaticabrasil.netlify.app/"
+               target="_blank"
+               style="background-color: var(--color-accent);
+                      color: var(--color-card-background);
+                      font-family: var(--font-main);
+                      font-weight: 700;
+                      font-size: 1.2em;
+                      padding: 15px 30px;
+                      border-radius: 50px;
+                      text-decoration: none;
+                      display: inline-block;
+                      transition: background-color 0.3s ease, transform 0.3s ease;
+                      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                Saiba mais!
+            </a>
+        </div>
+
+    </div>
+
+</body>
+<script>
+    window.addEventListener('scroll', function() {
+      const audio = document.querySelector('audio');
+      if (audio.paused) {
+        audio.play();
+      }
+    });
+</script>
+</html>
